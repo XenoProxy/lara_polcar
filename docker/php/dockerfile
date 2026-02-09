@@ -1,0 +1,26 @@
+FROM php:8.3-fpm-alpine
+
+RUN apk add --no-cache \
+    git \
+    curl \
+    zip \
+    unzip \
+    icu-dev \
+    libpng-dev \
+    libzip-dev \
+    oniguruma-dev \
+    bash
+
+RUN docker-php-ext-install \
+    pdo \
+    pdo_mysql \
+    mbstring \
+    bcmath \
+    intl \
+    gd \
+    zip \
+    fileinfo
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+WORKDIR /var/www
